@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import baseEnvUrl from './src/utils/env';
 
 /**
  * Read environment variables from file.
@@ -7,6 +8,7 @@ import { defineConfig, devices } from '@playwright/test';
 // import dotenv from 'dotenv';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
+require('dotenv').config();
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -25,10 +27,12 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    baseURL: 'https://demoqa.com',
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'on',
+    baseURL: process.env.ENV === 'production' 
+      ? baseEnvUrl.production.home
+      : process.env.ENV === 'staging' 
+        ? baseEnvUrl.staging.home
+        : baseEnvUrl.local.home
   },
 
   /* Configure projects for major browsers */
