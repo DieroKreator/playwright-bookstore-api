@@ -10,5 +10,6 @@ test('Get all books', async () => {
   expect(response.status()).toBe(200);
 
   const body = await response.json();
-  expect(Array.isArray(body)).toBe(true);
+  expect(body).toHaveProperty('books');
+  expect(Array.isArray(body.books)).toBe(true);
 });
