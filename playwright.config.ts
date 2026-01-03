@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import baseEnvUrl from './src/utils/env';
+import { env } from './src/utils/env';
 
 /**
  * Read environment variables from file.
@@ -28,11 +28,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     trace: 'on',
-    baseURL: process.env.ENV === 'production' 
-      ? baseEnvUrl.production.home
-      : process.env.ENV === 'staging' 
-        ? baseEnvUrl.staging.home
-        : baseEnvUrl.local.home
+    baseURL: env.baseUrl
   },
 
   /* Configure projects for major browsers */

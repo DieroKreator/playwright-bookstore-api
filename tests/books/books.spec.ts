@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { createApiClient, createAuthenticatedApiClient } from '../../src/api/apiClient';
 import { BooksApi } from '../../src/api/books.api';
 
-test.skip('Get all books', async () => {
+test('Get all books', async () => {
   const api = await createApiClient();
   const booksApi = new BooksApi(api);
 
