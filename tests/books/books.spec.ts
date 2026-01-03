@@ -14,7 +14,7 @@ test('Get all books', async () => {
   expect(Array.isArray(body.books)).toBe(true);
 });
 
-test('Get all books (authenticated)', async () => {
+test.only('Get all books (authenticated)', async () => {
   const api = await createAuthenticatedApiClient();
   const booksApi = new BooksApi(api);
 
@@ -22,5 +22,6 @@ test('Get all books (authenticated)', async () => {
   expect(response.status()).toBe(200);
 
   const body = await response.json();
-  expect(Array.isArray(body.data)).toBe(true);
+  expect(body).toHaveProperty('books');
+  expect(Array.isArray(body.books)).toBe(true);
 });

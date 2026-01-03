@@ -7,7 +7,7 @@ export class AuthApi {
     async login(): Promise<string> {
     const response = await this.api.post('/Account/v1/Authorized', {
       data: {
-        username: env.username,
+        userName: env.username,
         password: env.password,
       },
     });
